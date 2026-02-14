@@ -1,22 +1,22 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ALUMBRIDGE | Propulsion Carrière</title>
-    <!-- Moteurs de mouvement --><!
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --orange: #F97316;
             --red: #DC2626;
             --bg: #ffffff;
             --text: #0f172a;
-            /* Glassmorphism Light */
             --card-bg: rgba(255, 255, 255, 0.45);
             --border: rgba(255, 255, 255, 0.6);
             --border-inner: rgba(15, 23, 42, 0.05);
@@ -28,7 +28,6 @@ DOCTYPE html>
         body.dark {
             --bg: #050505;
             --text: #f8fafc;
-            /* Glassmorphism Dark */
             --card-bg: rgba(15, 23, 42, 0.4);
             --border: rgba(255, 255, 255, 0.1);
             --border-inner: rgba(255, 255, 255, 0.05);
@@ -65,7 +64,7 @@ DOCTYPE html>
 
         /* Architecture du Scroll */
         #scroll-track {
-            height: 800vh;
+            height: 900vh; /* Augmenté pour plus de précision sur PC */
             position: relative;
         }
 
@@ -73,7 +72,7 @@ DOCTYPE html>
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -107,21 +106,20 @@ DOCTYPE html>
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            padding: 1.5rem;
+            padding: 2rem;
             text-align: center;
             will-change: transform, opacity;
             z-index: 20;
-            transform: scale(0.95) translateY(20px);
+            transform: scale(0.95) translateY(30px);
         }
 
-        /* RENDRE L'INTRO VISIBLE AU CHARGEMENT */
         #s0 {
             opacity: 1;
             pointer-events: all;
             transform: scale(1) translateY(0);
         }
 
-        /* --- UI GLASSMORPHISM ELEMENTS --- */
+        /* --- UI ELEMENTS --- */
         header {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
@@ -131,7 +129,7 @@ DOCTYPE html>
 
         .dock {
             position: fixed;
-            bottom: 24px;
+            bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--card-bg);
@@ -139,33 +137,37 @@ DOCTYPE html>
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             box-shadow: var(--glass-shadow);
-            padding: 6px;
+            padding: 8px;
             border-radius: 99px;
             display: flex;
-            gap: 4px;
+            gap: 6px;
             z-index: 100;
-            width: 90vw;
-            max-width: 420px;
-            justify-content: space-around;
+            width: fit-content;
+            min-width: 320px;
+            justify-content: center;
         }
 
         .dock-item {
-            font-size: 7px;
+            font-size: 9px;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 12px 0;
+            padding: 10px 16px;
             border-radius: 99px;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
             color: var(--text);
             opacity: 0.4;
-            flex: 1;
             text-align: center;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 1024px) {
+            .dock-item { font-size: 11px; padding: 12px 24px; }
         }
 
         .dock-item.active {
             opacity: 1;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.2);
             color: var(--orange);
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
@@ -181,10 +183,13 @@ DOCTYPE html>
             border: 1px solid var(--border);
             box-shadow: var(--glass-shadow);
             border-radius: 24px;
-            padding: 1.5rem;
+            padding: 2rem;
             width: 100%;
-            max-width: 320px;
+            max-width: 380px;
+            transition: transform 0.3s ease;
         }
+
+        .glass-card:hover { transform: translateY(-5px); }
 
         .target-item {
             background: var(--card-bg);
@@ -195,105 +200,55 @@ DOCTYPE html>
             border-radius: 16px;
         }
 
-        .theme-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            box-shadow: var(--glass-shadow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-        
-        .theme-btn:active { transform: scale(0.9); }
-
         .btn-premium {
             background: linear-gradient(135deg, var(--orange), var(--red));
             color: white;
-            padding: 1rem 2rem;
+            padding: 1.25rem 2.5rem;
             border-radius: 99px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             box-shadow: 0 15px 35px -5px rgba(249, 115, 22, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
 
-        /* Modal Glass */
+        .btn-premium:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px -5px rgba(249, 115, 22, 0.6);
+        }
+
+        /* Modal */
         #modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.4);
+            background: rgba(0,0,0,0.6);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             z-index: 2000;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 2rem;
         }
 
-        .modal-content {
-            background: var(--card-bg);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid var(--border);
-            box-shadow: var(--glass-shadow);
-        }
-
-        /* Input Glass */
-        input {
-            background: rgba(255, 255, 255, 0.1) !important;
-            backdrop-filter: blur(5px);
-            border: 1px solid var(--border) !important;
-            color: var(--text) !important;
-        }
-
-        /* Onboarding */
         #swipe-hint {
             position: fixed;
-            bottom: 85px; 
+            bottom: 100px; 
             left: 50%;
             transform: translateX(-50%);
             z-index: 50;
             text-align: center;
             opacity: 0.6;
-            will-change: transform, opacity;
-        }
-
-        .hint-line {
-            width: 1px;
-            height: 40px;
-            background: var(--text);
-            margin: 10px auto;
-            position: relative;
-            overflow: hidden;
-            opacity: 0.3;
-        }
-        .hint-line::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--orange);
-            animation: hintMove 2.5s infinite;
-        }
-        @keyframes hintMove {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
         }
         
         #pb {
             position: fixed;
             top: 0;
             left: 0;
-            height: 3px;
+            height: 4px;
             background: linear-gradient(to right, var(--orange), var(--red));
             z-index: 1000;
             width: 0;
@@ -304,23 +259,32 @@ DOCTYPE html>
 
     <div id="pb"></div>
 
-    <header class="fixed top-0 w-full p-4 flex justify-between items-center z-[100]">
-        <div class="text-xl font-black tracking-tighter cursor-pointer" onclick="jump(0)">ALUMBRIDGE.</div>
-        <div class="flex items-center gap-3">
-            <div class="theme-btn" id="theme-toggle">🌒</div>
-            <button onclick="openModal()" class="bg-gradient-accent text-white px-5 py-2.5 rounded-full text-[9px] font-black uppercase tracking-widest hidden sm:block border border-[rgba(255,255,255,0.2)]">Inscription</button>
+    <header class="fixed top-0 w-full p-5 flex justify-between items-center z-[100]">
+        <div class="text-2xl font-black tracking-tighter cursor-pointer" onclick="jump(0)">ALUMBRIDGE.</div>
+        <div class="flex items-center gap-4">
+            <div class="theme-btn w-10 h-10 rounded-full flex items-center justify-center cursor-pointer border border-white/20 bg-white/10" id="theme-toggle">🌒</div>
+            <button onclick="openModal()" class="bg-gradient-accent text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest border border-white/20 transition-transform hover:scale-105">Inscription</button>
         </div>
     </header>
 
     <div id="swipe-hint">
-        <span class="text-[8px] font-black uppercase tracking-[0.3em]">Swipe</span>
-        <div class="hint-line"></div>
+        <span class="text-[9px] font-black uppercase tracking-[0.4em] opacity-40" id="scroll-text">Scroll pour explorer</span>
+        <div class="w-[1px] h-12 bg-orange-500 mx-auto mt-4 relative overflow-hidden opacity-50">
+            <div class="absolute inset-0 bg-white/50 animate-[hintMove_2.5s_infinite]"></div>
+        </div>
     </div>
+    
+    <style>
+        @keyframes hintMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
 
     <div class="floating-bg">
-        <div class="float-shape" id="shape1" style="width: 350px; height: 350px; top: 10%; left: -5%;"></div>
-        <div class="float-shape" id="shape2" style="width: 450px; height: 450px; bottom: 5%; right: -10%;"></div>
-        <div class="float-shape" id="shape3" style="width: 250px; height: 250px; top: 40%; right: 10%;"></div>
+        <div class="float-shape" id="shape1" style="width: 40vw; height: 40vw; top: 10%; left: -10%;"></div>
+        <div class="float-shape" id="shape2" style="width: 50vw; height: 50vw; bottom: -10%; right: -15%;"></div>
+        <div class="float-shape" id="shape3" style="width: 30vw; height: 30vw; top: 30%; right: 5%;"></div>
     </div>
 
     <nav class="dock">
@@ -333,15 +297,15 @@ DOCTYPE html>
     </nav>
 
     <div id="modal-overlay" onclick="closeModal()">
-        <div class="modal-content p-8 rounded-[40px] w-full max-w-sm text-center" onclick="event.stopPropagation()">
-            <h2 class="text-3xl font-black mb-2">Prêt ?</h2>
-            <p class="text-sm opacity-50 mb-8">Lien envoyé par email instantanément.</p>
+        <div class="modal-content p-10 rounded-[48px] w-full max-w-md text-center bg-white/10 backdrop-blur-3xl border border-white/20" onclick="event.stopPropagation()">
+            <h2 class="text-4xl font-black mb-2">Prêt ?</h2>
+            <p class="text-base opacity-60 mb-8">On vous envoie le lien par email.</p>
             <form class="space-y-4" onsubmit="handleForm(event)">
-                <input type="text" placeholder="Prénom" class="w-full p-4 rounded-2xl outline-none focus:ring-2 focus:ring-orange-500 text-sm" required>
-                <input type="email" placeholder="Email" class="w-full p-4 rounded-2xl outline-none focus:ring-2 focus:ring-orange-500 text-sm" required>
-                <button type="submit" class="bg-gradient-accent w-full py-4 rounded-2xl text-white font-black uppercase tracking-widest mt-2">Recevoir le lien</button>
+                <input type="text" placeholder="Prénom" class="w-full p-5 rounded-2xl outline-none bg-white/5 border border-white/10 focus:ring-2 focus:ring-orange-500 text-sm" required>
+                <input type="email" placeholder="Email" class="w-full p-5 rounded-2xl outline-none bg-white/5 border border-white/10 focus:ring-2 focus:ring-orange-500 text-sm" required>
+                <button type="submit" class="bg-gradient-accent w-full py-5 rounded-2xl text-white font-black uppercase tracking-widest mt-2 hover:brightness-110 transition-all">Recevoir le lien</button>
             </form>
-            <button onclick="closeModal()" class="w-full mt-6 text-[10px] font-bold opacity-30 uppercase tracking-widest">Fermer</button>
+            <button onclick="closeModal()" class="w-full mt-6 text-[11px] font-bold opacity-30 uppercase tracking-widest hover:opacity-100 transition-opacity">Fermer</button>
         </div>
     </div>
 
@@ -351,78 +315,79 @@ DOCTYPE html>
 
                 <!-- 1. HERO -->
                 <div class="scene" id="s0">
-                    <h1 class="text-4xl sm:text-7xl font-black leading-none mb-6">
+                    <h1 class="text-5xl lg:text-8xl font-black leading-none mb-8 tracking-tighter">
                         Le <span class="text-gradient">PONT</span> entre ton diplôme et ta carrière.
                     </h1>
-                    <h2 class="text-lg sm:text-2xl font-light opacity-80 mb-10 max-w-md">
+                    <h2 class="text-xl lg:text-3xl font-light opacity-80 mb-12 max-w-2xl mx-auto">
                         Gagne en <span class="text-gradient font-bold italic">expérience réelle</span> grâce au freelance encadré.
                     </h2>
-                    <div class="flex flex-col gap-5">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
                         <button onclick="openModal()" class="btn-premium">Rejoindre l'aventure</button>
-                        <button onclick="openModal()" class="text-[10px] uppercase underline opacity-30 tracking-widest">M'envoyer le lien par mail</button>
+                        <button onclick="openModal()" class="text-xs uppercase underline opacity-40 hover:opacity-100 tracking-widest font-bold">M'envoyer le lien</button>
                     </div>
                 </div>
 
                 <!-- 2. PROBLEMATIQUE -->
                 <div class="scene" id="s1">
-                    <span class="text-orange-500 text-[10px] font-black uppercase tracking-[0.5em] mb-4">Paradoxe</span>
-                    <h2 class="text-3xl font-black mb-6">Zéro expérience ?</h2>
-                    <div class="glass-card mb-6 border-dashed">
-                        <p class="text-xs italic opacity-70">"On demande 3 ans d'XP pour un poste junior..."</p>
+                    <span class="text-orange-500 text-xs font-black uppercase tracking-[0.5em] mb-6">Le Paradoxe</span>
+                    <h2 class="text-5xl lg:text-7xl font-black mb-8">Zéro expérience ?</h2>
+                    <div class="glass-card mb-10 border-dashed max-w-lg">
+                        <p class="text-lg italic opacity-80">"On demande 3 ans d'XP pour un poste junior..."</p>
                     </div>
-                    <p class="text-sm font-light opacity-100 leading-relaxed max-w-sm px-10">
-                        Diplôme en main, tu avances sur une ligne fragile. L'appel du CDI vs l'élan de l'entrepreneuriat.
+                    <p class="text-lg font-light opacity-90 leading-relaxed max-w-xl">
+                        Diplômé mais bloqué ? Alumbridge brise le cycle en te permettant de facturer tes premières missions tout en étant coaché.
                     </p>
                 </div>
 
                 <!-- 3. SOLUTION -->
                 <div class="scene" id="s2">
-                    <h2 class="text-3xl font-black mb-10">Ton bac à sable pro.</h2>
-                    <div class="space-y-4 w-full flex flex-col items-center">
-                        <div class="glass-card text-left">
-                            <h3 class="font-black text-[10px] text-orange-500 mb-2 uppercase tracking-widest">01. Missions</h3>
-                            <p class="text-[13px] opacity-80 leading-snug">De vrais projets, de vrais enjeux pour ta crédibilité.</p>
+                    <h2 class="text-5xl lg:text-7xl font-black mb-12">Ton bac à sable pro.</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+                        <div class="glass-card text-left max-w-none">
+                            <h3 class="font-black text-xs text-orange-500 mb-3 uppercase tracking-widest">01. Missions</h3>
+                            <p class="text-base opacity-80 leading-snug">Accède à des projets sélectionnés pour leur valeur pédagogique et pro.</p>
                         </div>
-                        <div class="glass-card text-left">
-                            <h3 class="font-black text-[10px] text-orange-500 mb-2 uppercase tracking-widest">02. Encadré</h3>
-                            <p class="text-[13px] opacity-80 leading-snug">La liberté de l'indépendant, le filet du réseau.</p>
+                        <div class="glass-card text-left max-w-none">
+                            <h3 class="font-black text-xs text-orange-500 mb-3 uppercase tracking-widest">02. Encadré</h3>
+                            <p class="text-base opacity-80 leading-snug">Tu n'es jamais seul : un mentor valide tes livrables avant envoi.</p>
                         </div>
-                        <div class="glass-card text-left">
-                            <h3 class="font-black text-[10px] text-orange-500 mb-2 uppercase tracking-widest">03. Crédibilité</h3>
-                            <p class="text-[13px] opacity-80 leading-snug">Ne dis plus que tu sais faire, prouve-le.</p>
+                        <div class="glass-card text-left max-w-none">
+                            <h3 class="font-black text-xs text-orange-500 mb-3 uppercase tracking-widest">03. Réseau</h3>
+                            <p class="text-base opacity-80 leading-snug">Chaque mission réussie est une porte ouverte vers un futur recrutement.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- 4. BENEFICES -->
                 <div class="scene" id="s3">
-                    <div class="flex flex-wrap justify-center gap-3 mb-10 max-w-xs">
-                        <div class="px-5 py-2.5 target-item text-orange-500 text-[9px] font-black uppercase tracking-widest border-orange-500/20">Vitesse</div>
-                        <div class="px-5 py-2.5 target-item text-[9px] font-black uppercase tracking-widest opacity-60">Liberté</div>
-                        <div class="px-5 py-2.5 target-item text-orange-500 text-[9px] font-black uppercase tracking-widest border-orange-500/20">Confiance</div>
+                    <div class="flex flex-wrap justify-center gap-4 mb-12">
+                        <div class="px-8 py-4 target-item text-orange-500 text-xs font-black uppercase tracking-widest border-orange-500/20">Vitesse</div>
+                        <div class="px-8 py-4 target-item text-xs font-black uppercase tracking-widest opacity-60">Liberté</div>
+                        <div class="px-8 py-4 target-item text-orange-500 text-xs font-black uppercase tracking-widest border-orange-500/20">Confiance</div>
                     </div>
-                    <blockquote class="text-2xl font-light italic opacity-70 max-w-xs leading-relaxed">
-                        "J'ai trouvé mon premier CDI grâce à une mission Alumbridge."
+                    <blockquote class="text-3xl lg:text-5xl font-light italic opacity-80 max-w-3xl leading-tight">
+                        "Grâce à Alumbridge, j'ai pu prouver ma valeur en 3 mois là où mon CV seul échouait depuis un an."
                     </blockquote>
                 </div>
 
                 <!-- 5. TARGET -->
                 <div class="scene" id="s4">
-                    <h2 class="text-4xl font-black mb-10">C'est pour <span class="text-gradient">toi</span>.</h2>
-                    <div class="space-y-3 text-left w-full max-w-[300px]">
-                        <p class="target-item p-5 border-l-4 border-orange-500 text-[14px] font-medium">• Alumnis diplômés</p>
-                        <p class="target-item p-5 border-l-4 border-orange-500 text-[14px] font-medium">• Fin de cursus</p>
-                        <p class="target-item p-5 border-l-4 border-orange-500 text-[14px] font-medium">• Hésitants CDI/Freelance</p>
+                    <h2 class="text-5xl lg:text-7xl font-black mb-12">C'est pour <span class="text-gradient">toi</span>.</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl text-left">
+                        <p class="target-item p-6 border-l-4 border-orange-500 text-lg font-medium">• Alumnis fraîchement diplômés</p>
+                        <p class="target-item p-6 border-l-4 border-orange-500 text-lg font-medium">• Étudiants en fin de cursus</p>
+                        <p class="target-item p-6 border-l-4 border-orange-500 text-lg font-medium">• Profils en reconversion</p>
+                        <p class="target-item p-6 border-l-4 border-orange-500 text-lg font-medium">• Futurs entrepreneurs</p>
                     </div>
                 </div>
 
                 <!-- 6. FOOTER -->
                 <div class="scene" id="s5">
-                    <h2 class="text-4xl font-black mb-10 leading-tight px-6">Votre carrière commence par une première mission</h2>
-                    <button onclick="openModal()" class="btn-premium scale-110 mb-8">Répondre au questionnaire</button>
-                    <div class="flex gap-6 text-[9px] font-black opacity-40 tracking-[0.2em] uppercase">
-                        <span>Gratuit</span>
-                        <span>Accès Prioritaire</span>
+                    <h2 class="text-5xl lg:text-8xl font-black mb-12 leading-none max-w-4xl tracking-tighter">Votre carrière mérite un départ puissant.</h2>
+                    <button onclick="openModal()" class="btn-premium scale-125 mb-12">Lancer ma première mission</button>
+                    <div class="flex gap-10 text-xs font-black opacity-30 tracking-[0.3em] uppercase">
+                        <span>Gratuit pour les alumnis</span>
+                        <span>Accès limité</span>
                     </div>
                 </div>
 
@@ -433,17 +398,23 @@ DOCTYPE html>
     <script>
         gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-        const count = 6;
-        const scrubValue = 0.8; // Augmenté pour plus de douceur lors du swipe
+        const scenes = gsap.utils.toArray(".scene");
+        const count = scenes.length;
+        const scrubValue = 1.2; 
 
-        // Dark Mode Toggle
+        // Changement de texte scroll sur PC
+        if (!('ontouchstart' in window)) {
+            document.getElementById('scroll-text').innerText = "Scroll pour explorer";
+        }
+
+        // Dark Mode
         const themeToggle = document.getElementById('theme-toggle');
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('dark');
             themeToggle.innerText = document.body.classList.contains('dark') ? "☀️" : "🌓";
         });
 
-        // Timeline Scroll optimisée avec chevauchement
+        // Timeline Scroll
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: "#scroll-track",
@@ -452,106 +423,124 @@ DOCTYPE html>
                 scrub: scrubValue,
                 onUpdate: (self) => {
                     gsap.to("#pb", { width: `${self.progress * 100}%`, duration: 0.1 });
-                    const activeIdx = Math.min(Math.floor(self.progress * count), count - 1);
+                    const activeIdx = Math.min(Math.floor(self.progress * (count + 0.1)), count - 1);
                     document.querySelectorAll('.dock-item').forEach((dot, i) => {
                         dot.classList.toggle('active', i === activeIdx);
                     });
                     
                     if (activeIdx < count - 1) {
-                        gsap.to("#swipe-hint", { opacity: 0.6, y: 0, duration: 0.5, overwrite: "auto" });
+                        gsap.to("#swipe-hint", { opacity: 0.6, y: 0, duration: 0.5 });
                     } else {
-                        gsap.to("#swipe-hint", { opacity: 0, y: 30, duration: 0.5, overwrite: "auto" });
+                        gsap.to("#swipe-hint", { opacity: 0, y: 30, duration: 0.5 });
                     }
                 }
             }
         });
 
-        // Orchestration fluide des scènes
-        // Chaque scène entre pendant que la précédente sort
-        const scenes = gsap.utils.toArray(".scene");
-        
+        // Orchestration PC
         scenes.forEach((scene, i) => {
             const isFirst = i === 0;
             const isLast = i === count - 1;
             
-            // Phase d'entrée (sauf pour la première déjà là)
+            tl.addLabel(`scene_${i}`);
+
             if (!isFirst) {
                 tl.to(scene, { 
                     opacity: 1, 
                     scale: 1, 
                     y: 0, 
                     pointerEvents: "all", 
-                    duration: 1, 
+                    duration: 1.5, 
                     ease: "power2.inOut" 
-                }, `-=0.6`); // Commence avant la fin de l'animation précédente
+                }, ">-0.8");
+            } else {
+                // S'assurer que la première est cliquable au départ
+                gsap.set(scene, { pointerEvents: "all" });
             }
 
-            // Temps de pause / Lecture (maintien de la scène)
-            tl.to({}, { duration: 1.5 }); 
+            tl.to({}, { duration: 2 }); // Temps de lecture
 
-            // Phase de sortie (sauf pour la dernière)
             if (!isLast) {
                 tl.to(scene, { 
                     opacity: 0, 
                     scale: 0.9, 
-                    y: -40, 
+                    y: -60, 
                     pointerEvents: "none", 
-                    duration: 1, 
+                    duration: 1.5, 
                     ease: "power2.inOut" 
                 });
             }
         });
 
-        // Parallaxe shapes persistante
+        // Parallaxe shapes (PC focus)
         gsap.to("#shape1", {
-            y: -150, x: 80, rotation: 90,
+            y: -300, x: 100, rotation: 120,
             scrollTrigger: { trigger: "#scroll-track", scrub: 1 }
         });
         gsap.to("#shape2", {
-            y: -200, x: -100, rotation: -60,
-            scrollTrigger: { trigger: "#scroll-track", scrub: 1.5 }
+            y: -400, x: -150, rotation: -90,
+            scrollTrigger: { trigger: "#scroll-track", scrub: 2 }
         });
         gsap.to("#shape3", {
-            y: -100, x: 40, scale: 1.4,
-            scrollTrigger: { trigger: "#scroll-track", scrub: 0.8 }
+            y: -200, scale: 1.5,
+            scrollTrigger: { trigger: "#scroll-track", scrub: 0.5 }
         });
 
+        // Navigation précise
         function jump(idx) {
-            const total = document.body.scrollHeight - window.innerHeight;
-            // Calcul précis du point d'arrêt sur la timeline
-            const target = (total / (count - 1)) * idx;
-            gsap.to(window, { duration: 0.8, scrollTo: target, ease: "power3.inOut" });
+            const progress = idx / (count - 1);
+            const totalScroll = document.body.scrollHeight - window.innerHeight;
+            gsap.to(window, { 
+                duration: 1.2, 
+                scrollTo: totalScroll * progress, 
+                ease: "power3.inOut" 
+            });
         }
 
         function openModal() { 
             const overlay = document.getElementById('modal-overlay');
             overlay.style.display = 'flex';
-            gsap.fromTo(".modal-content", {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)"});
+            gsap.fromTo(".modal-content", {scale: 0.9, opacity: 0}, {scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)"});
         }
         
         function closeModal() { 
-            gsap.to(".modal-content", {scale: 0.8, opacity: 0, duration: 0.3, onComplete: () => {
+            gsap.to(".modal-content", {scale: 0.9, opacity: 0, duration: 0.3, onComplete: () => {
                 document.getElementById('modal-overlay').style.display = 'none';
             }});
         }
 
         function handleForm(e) {
             e.preventDefault();
-            e.target.innerHTML = "<div class='py-12 text-center'><h3 class='text-2xl font-black mb-3 text-gradient'>Bienvenue !</h3><p class='text-sm opacity-60'>Lien envoyé avec succès.</p></div>";
-            setTimeout(closeModal, 3000);
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = "Envoi en cours...";
+            setTimeout(() => {
+                e.target.innerHTML = "<div class='py-10 text-center'><h3 class='text-3xl font-black mb-3 text-gradient'>Bienvenue !</h3><p class='text-base opacity-60'>Vérifiez votre boîte mail d'ici 2 minutes.</p></div>";
+                setTimeout(closeModal, 4000);
+            }, 1000);
         }
 
+        // Parallaxe Souris PC
         if (window.innerWidth > 1024) {
             window.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 20;
-                const y = (e.clientY / window.innerHeight - 0.5) * 20;
-                gsap.to("#master-wrapper", { x: -x, y: -y, duration: 1.5, ease: "power3.out" });
+                const x = (e.clientX / window.innerWidth - 0.5) * 15;
+                const y = (e.clientY / window.innerHeight - 0.5) * 15;
+                gsap.to("#master-wrapper", { x: -x, y: -y, duration: 2, ease: "power3.out" });
+                gsap.to(".float-shape", { 
+                    x: (i) => x * (i + 1) * 0.5, 
+                    y: (i) => y * (i + 1) * 0.5, 
+                    duration: 3, 
+                    ease: "power2.out" 
+                });
             });
         }
 
         window.addEventListener('resize', () => ScrollTrigger.refresh());
+        
+        // Fix for PC initial load
+        window.onload = () => {
+            window.scrollTo(0, 0);
+            ScrollTrigger.refresh();
+        };
     </script>
 </body>
 </html>
-
-
